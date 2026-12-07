@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5a4130">
+<title>ARTTOY Stock</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ef;--card:#fff;--tx:#33271c;--mu:#8c7d6d;--ac:#5a4130;--ac2:#8b5a2b;--ln:#e8e0d5;--ok:#2e7d32;--bd:#c0392b;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1511;--card:#271f18;--tx:#f2e8dc;--mu:#a69683;--ac:#d9b99a;--ac2:#c58a4a;--ln:#3d3329;--ok:#6fcf74;--bd:#ef7b6d;--on:#1a1511}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 "Noto Sans Thai","Sarabun",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:19px;margin:0;color:var(--ac)}
+.pill{font-size:12px;padding:3px 10px;border-radius:12px;background:var(--card);border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
+.pill.ok{color:var(--ok)}.pill.err{color:var(--bd)}
+.tabs{display:flex;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:3px;margin-top:10px}
+.tabs button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font:inherit;color:var(--mu);font-weight:600}
+.tabs button.on{background:var(--ac);color:var(--on)}
+main{padding:6px 16px calc(100px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px}
+.hero{text-align:center;padding:20px 14px}.hero small{color:var(--mu)}
+.big{font-size:52px;font-weight:700;color:var(--ac);line-height:1.1}
+.sub{color:var(--mu);font-size:14px;margin-top:4px}
+.bar{height:8px;border-radius:4px;background:var(--ln);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ac2);border-radius:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stats div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 6px;text-align:center}
+.stats small{display:block;color:var(--mu);font-size:12px}.stats b{font-size:19px}
+h2{font-size:15px;color:var(--mu);margin:16px 2px 8px;font-weight:600}
+.d{display:flex;align-items:center;gap:10px}.d .n{flex:1;min-width:0}.d b{display:block}.d small{color:var(--mu)}
+.add{border:0;background:var(--ac);color:var(--on);border-radius:12px;padding:9px 14px;font:inherit;font-weight:600}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.h{display:flex;gap:10px;align-items:center}.h .q{font-weight:700;font-size:18px;min-width:70px}
+.h .m{flex:1;min-width:0;font-size:14px}.h .m small{color:var(--mu);display:block}
+.chip{font-size:12px;padding:2px 8px;border-radius:10px;font-weight:600}.chip.p{background:rgba(46,125,50,.15);color:var(--ok)}.chip.r{background:rgba(139,90,43,.18);color:var(--ac2)}
+.x{border:0;background:none;color:var(--mu);font-size:20px;padding:6px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--ln);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:6}
+.bottom button{flex:1;padding:14px;border-radius:14px;font:inherit;font-weight:700;font-size:16px;border:0}
+.p1{background:var(--ac);color:var(--on)}.p2{background:var(--card);color:var(--ac);border:2px solid var(--ac)!important}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9}
+.sh{position:fixed;left:0;right:0;bottom:0;background:var(--card);z-index:10;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;max-height:90%;overflow:auto}
+.sh h3{margin:0 0 4px;color:var(--ac)}.hint{color:var(--mu);font-size:14px;margin:0}
+.pri{width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:var(--ac);color:var(--on);font:inherit;font-weight:700}
+.sec{width:100%;margin-top:8px;padding:11px;border-radius:12px;border:1px solid var(--ln);background:none;color:var(--ac);font:inherit;font-weight:600}
+.err{color:var(--bd);font-size:14px;min-height:20px;margin-top:6px}
+.note{font-size:13px;color:var(--mu)}.empty{text-align:center;color:var(--mu);padding:30px 0}
+</style></head><body>
+<header><div class="top"><h1>🪷 ARTTOY Stock</h1><span id="st" class="pill"></span></div>
+<div class="tabs" id="tabs"></div></header>
+<main id="app"></main>
+<div class="bottom"><button class="p2" data-a="open" data-v="prod">+ บันทึกผลิต</button><button class="p1" data-a="open" data-v="rel">ปล่อยออกจำหน่าย</button></div>
+<div id="sheet"></div>
+<script>
+const $=s=>document.querySelector(s),N=n=>(+n||0).toLocaleString("en-US");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS="arttoy-data",CF="arttoy-cfg",DT="arttoy-dirty";
+const z=x=>String(x).padStart(2,"0");
+const today=()=>{const n=new Date();return n.getFullYear()+"-"+z(n.getMonth()+1)+"-"+z(n.getDate())};
+const nowT=()=>{const n=new Date();return z(n.getHours())+":"+z(n.getMinutes())};
+const seed=()=>{const n=[["โชติอัสดง","Gold",60,60,12],["บัวบุหลันเนรมิต","AURORA",150,150,92],["บัวพราวตะวัน","Silk Pink",200,250,74],["บัวแรกอรุณ","Baby Pink",247,250,68],["บัวโอบสนธยา","Purple",247,250,66],["บัวสายแย้มธารา","Magenta",247,250,92]];
+return{designs:n.map((x,i)=>({id:"d"+i,name:x[0],sub:x[1],target:x[2],cards:x[3]})),entries:n.map((x,i)=>({id:"s"+i,type:"prod",d:"d"+i,q:x[4],date:today(),time:"",note:"ยอดสะสมตั้งต้น"}))}};
+let D,cfg,sha=null,tab="home",sheet=null,timer,stt={k:"local"};
+try{D=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!D||!D.designs)D=seed();
+try{cfg=JSON.parse(localStorage.getItem(CF))}catch(e){}cfg=Object.assign({owner:"",repo:"",branch:"main",path:"arttoy-data.json",token:""},cfg||{});
+const ok=()=>cfg.owner&&cfg.repo&&cfg.token;
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}};
+const dirty=v=>{try{v?localStorage.setItem(DT,"1"):localStorage.removeItem(DT)}catch(e){}};
+const P=()=>D.entries.reduce((a,e)=>a+(e.type==="prod"?e.q:0),0);
+const R=()=>D.entries.reduce((a,e)=>a+(e.type==="rel"?e.q:0),0);
+const prodOf=id=>D.entries.reduce((a,e)=>a+(e.type==="prod"&&e.d===id?e.q:0),0);
+
+/* ---------- GitHub sync ---------- */
+const api=()=>`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
+const hdr=()=>({Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json"});
+const enc=s=>{const b=new TextEncoder().encode(s);let t="";b.forEach(c=>t+=String.fromCharCode(c));return btoa(t)};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+const emsg=async r=>{try{return r.status+" "+((await r.json()).message||"")}catch(e){return "HTTP "+r.status}};
+function setS(k,m){stt={k,m};drawS()}
+function drawS(){const e=$("#st"),m={local:["เก็บในเครื่อง",""],saving:["กำลังบันทึก…",""],load:["กำลังโหลด…",""],ok:["GitHub ✓","ok"],err:["บันทึกไม่สำเร็จ","err"]}[stt.k];
+e.textContent=m[0];e.className="pill "+m[1];e.title=stt.m||""}
+async function refreshSha(){const r=await fetch(api()+"?ref="+encodeURIComponent(cfg.branch),{headers:hdr(),cache:"no-store"});sha=r.ok?(await r.json()).sha:null}
+async function pull(){if(!ok()){setS("local");return}setS("load");
+try{const r=await fetch(api()+"?ref="+encodeURIComponent(cfg.branch),{headers:hdr(),cache:"no-store"});
+if(r.status===404){sha=null;return push()}
+if(!r.ok)throw new Error(await emsg(r));
+const j=await r.json();sha=j.sha;const d=JSON.parse(dec(j.content));
+if(d&&d.designs&&d.entries){D=d;persist();dirty(0);render()}setS("ok")}catch(e){setS("err",e.message)}}
+async function push(retry){if(!ok()){setS("local");return}setS("saving");
+try{const body={message:"update arttoy data",content:enc(JSON.stringify(D,null,1)),branch:cfg.branch};if(sha)body.sha=sha;
+const r=await fetch(api(),{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
+if((r.status===409||r.status===422)&&!retry){await refreshSha();return push(true)}
+if(!r.ok)throw new Error(await emsg(r));
+sha=(await r.json()).content.sha;dirty(0);setS("ok")}catch(e){setS("err",e.message)}}
+function save(){persist();dirty(1);render();clearTimeout(timer);if(ok())timer=setTimeout(()=>push(),700);else setS("local")}
+
+/* ---------- views ---------- */
+function render(){
+$("#tabs").innerHTML=[["home","ภาพรวม"],["log","ประวัติ"],["set","ตั้งค่า"]].map(t=>`<button class="${tab===t[0]?"on":""}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join("");
+$("#app").innerHTML=tab==="home"?home():tab==="log"?log():settings();drawS()}
+function home(){const p=P(),r=R(),s=p-r,T=D.designs.reduce((a,d)=>a+d.target,0);
+return`<div class="card hero"><small>สต็อกคงเหลือ (ผลิตแล้ว − ปล่อยออกจำหน่าย)</small><div class="big">${N(s)}</div><div class="sub">ผลิตแล้ว ${N(p)} − ปล่อยออก ${N(r)} ชิ้น</div><div class="bar"><i style="width:${p?Math.min(100,r/p*100):0}%"></i></div><div class="sub">ปล่อยออกแล้ว ${p?(r/p*100).toFixed(1):0}% ของที่ผลิต</div></div>
+<div class="stats"><div><small>เป้าหมายผลิต</small><b>${N(T)}</b></div><div><small>ผลิตแล้ว</small><b>${N(p)}</b></div><div><small>ต้องผลิตอีก</small><b>${N(Math.max(0,T-p))}</b></div></div>
+<h2>การผลิตรายแบบ</h2>`+D.designs.map((d,i)=>{const q=prodOf(d.id),pc=d.target?Math.min(100,q/d.target*100):0;
+return`<div class="card"><div class="d"><div class="n"><b>${i+1}. ${esc(d.name)}</b><small>${esc(d.sub||"")}</small></div><button class="add" data-a="open" data-v="prod" data-d="${d.id}">+ ผลิต</button></div>
+<div class="row" style="margin-top:8px;font-size:14px"><span>ผลิตแล้ว <b>${N(q)}</b> / ${N(d.target)}</span><span style="text-align:right;color:var(--mu)">ต้องผลิตอีก ${N(Math.max(0,d.target-q))}</span></div>
+<div class="bar"><i style="width:${pc}%"></i></div>${d.cards?`<div class="note" style="margin-top:6px">การ์ดที่พิมพ์ ${N(d.cards)} · การ์ดคงเหลือ ${N(d.cards-q)} ใบ</div>`:""}</div>`}).join("")}
+function log(){if(!D.entries.length)return'<div class="empty">ยังไม่มีรายการ</div>';
+const l=[...D.entries].sort((a,b)=>((b.date||"")+(b.time||"")).localeCompare((a.date||"")+(a.time||"")));
+return l.map(e=>{const d=D.designs.find(x=>x.id===e.d);
+return`<div class="card h"><div class="q">${e.type==="prod"?"+":"−"}${N(e.q)}</div><div class="m"><span class="chip ${e.type==="prod"?"p":"r"}">${e.type==="prod"?"ผลิต":"ปล่อยออก"}</span> ${e.type==="prod"?esc(d?d.name:"?"):"รวมทุกแบบ (กล่องสุ่ม)"}<small>${esc(e.date||"-")} ${esc(e.time||"")}${e.note?" · "+esc(e.note):""}</small></div><button class="x" data-a="del" data-v="${e.id}">✕</button></div>`}).join("")}
+function settings(){return`<h2>เชื่อมต่อ GitHub</h2><div class="card">
+<label>เจ้าของ repo (username)</label><input data-c="owner" value="${esc(cfg.owner)}" autocapitalize="none">
+<label>ชื่อ repo</label><input data-c="repo" value="${esc(cfg.repo)}" autocapitalize="none">
+<div class="row"><div><label>Branch</label><input data-c="branch" value="${esc(cfg.branch)}" autocapitalize="none"></div><div><label>ไฟล์ข้อมูล</label><input data-c="path" value="${esc(cfg.path)}" autocapitalize="none"></div></div>
+<label>Personal Access Token</label><input data-c="token" type="password" value="${esc(cfg.token)}" autocomplete="off">
+<button class="sec" data-a="pull">ดึงข้อมูลจาก GitHub</button><button class="sec" data-a="push">บันทึกขึ้น GitHub ตอนนี้</button>
+<p class="note">ใช้ Fine-grained token ที่เลือกเฉพาะ repo นี้ และให้สิทธิ์ Contents: Read and write โทเคนเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ควรใช้ repo แบบ Private เพื่อไม่ให้ข้อมูลเป็นสาธารณะ</p></div>
+<h2>จัดการแบบ</h2>`+D.designs.map(d=>`<div class="card"><label style="margin-top:0">ชื่อแบบ</label><input data-id="${d.id}" data-k="name" value="${esc(d.name)}">
+<label>ชื่อสี / รอง</label><input data-id="${d.id}" data-k="sub" value="${esc(d.sub||"")}">
+<div class="row"><div><label>เป้าหมายผลิต</label><input type="number" inputmode="numeric" data-id="${d.id}" data-k="target" value="${d.target}"></div><div><label>การ์ดที่พิมพ์ (ใบ)</label><input type="number" inputmode="numeric" data-id="${d.id}" data-k="cards" value="${d.cards||0}"></div></div>
+<button class="sec" style="color:var(--bd)" data-a="deld" data-v="${d.id}">ลบแบบนี้</button></div>`).join("")+`<button class="sec" data-a="addd">+ เพิ่มแบบใหม่</button><div class="err" id="se"></div>`}
+
+/* ---------- bottom sheet ---------- */
+function openSheet(type,d){sheet={type,d:d||(D.designs[0]&&D.designs[0].id)};drawSheet()}
+function drawSheet(){const s=sheet;if(!s){$("#sheet").innerHTML="";return}const isP=s.type==="prod";
+$("#sheet").innerHTML=`<div class="ov" data-a="close"></div><div class="sh"><h3>${isP?"บันทึกการผลิต":"ปล่อยออกจำหน่าย"}</h3>
+${isP?`<label>แบบ</label><select id="f-d">${D.designs.map(d=>`<option value="${d.id}" ${d.id===s.d?"selected":""}>${esc(d.name)}</option>`).join("")}</select>`:`<p class="hint">ตัดจากสต็อกรวม (กล่องสุ่ม ไม่ระบุแบบ) · คงเหลือ ${N(P()-R())} ชิ้น</p>`}
+<label>จำนวน (ชิ้น)</label><input id="f-q" type="number" inputmode="numeric" min="1">
+<div class="row"><div><label>วันที่</label><input id="f-date" type="date" value="${today()}"></div><div><label>เวลา</label><input id="f-time" type="time" value="${nowT()}"></div></div>
+<label>หมายเหตุ (ไม่บังคับ)</label><input id="f-n" placeholder="${isP?"เช่น รอบพิมพ์":"เช่น Lot 03 / ช่องทางขาย"}"><div class="err" id="f-e"></div>
+<button class="pri" data-a="submit">บันทึก</button></div>`;setTimeout(()=>$("#f-q").focus(),60)}
+function submit(){const q=Math.floor(+$("#f-q").value),isP=sheet.type==="prod",e=$("#f-e");
+if(!(q>0)){e.textContent="กรุณาใส่จำนวนมากกว่า 0";return}
+if(!isP&&q>P()-R()){e.textContent="เกินสต็อกคงเหลือ ("+N(P()-R())+" ชิ้น)";return}
+D.entries.push({id:"e"+Date.now(),type:sheet.type,d:isP?$("#f-d").value:undefined,q,date:$("#f-date").value,time:$("#f-time").value,note:$("#f-n").value.trim()});
+sheet=null;drawSheet();save()}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+if(a==="tab"){tab=v;render();scrollTo(0,0)}
+else if(a==="open")openSheet(v,t.dataset.d);
+else if(a==="close"){sheet=null;drawSheet()}
+else if(a==="submit")submit();
+else if(a==="del"){if(confirm("ลบรายการนี้?")){D.entries=D.entries.filter(x=>x.id!==v);save()}}
+else if(a==="addd"){D.designs.push({id:"d"+Date.now(),name:"แบบใหม่",sub:"",target:0,cards:0});save()}
+else if(a==="deld"){if(D.entries.some(x=>x.d===v)){$("#se").textContent="แบบนี้มีรายการผลิตอยู่ ลบรายการในประวัติก่อน";return}if(confirm("ลบแบบนี้?")){D.designs=D.designs.filter(x=>x.id!==v);save()}}
+else if(a==="pull")pull();
+else if(a==="push")push()});
+document.addEventListener("change",e=>{const t=e.target;
+if(t.dataset.k){const d=D.designs.find(x=>x.id===t.dataset.id),k=t.dataset.k;if(!d)return;if(k==="name"&&!t.value.trim())return;d[k]=(k==="name"||k==="sub")?t.value:Math.max(0,+t.value||0);save()}
+else if(t.dataset.c){cfg[t.dataset.c]=t.value.trim();try{localStorage.setItem(CF,JSON.stringify(cfg))}catch(x){}}});
+
+render();
+if(ok()){let d=0;try{d=localStorage.getItem(DT)}catch(x){}d?refreshSha().then(()=>push()):pull()}
+</script></body></html>
